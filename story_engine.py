@@ -1,48 +1,43 @@
-
 class StoryEngine:
-
-    RULES = [
-        "Open a Curiosity Loop",
-        "Tell One Story",
-        "Add Real Tension",
-        "Make It Visual",
-        "Lead With Emotion",
-        "Add a Ticking Clock",
-        "Echo the Beginning at the End"
-    ]
-
-    GENRES = [
-        "Comedy",
-        "Entertainment",
-        "Suspense",
-        "Mystery",
-        "Science Storytelling"
-    ]
 
     def create_story_brief(self, topic, genre="Comedy"):
 
-        if genre not in self.GENRES:
-            genre = "Comedy"
+        prompt = f"""
+तुम GB BAWAL के Professional Hindi
+Comedy Story Writer हो।
+
+विषय: {topic}
+Genre: {genre}
+
+एक Original कहानी बनाओ।
+
+नियम:
+1. पहले 2 सेकंड में दमदार Hook।
+2. Curiosity Loop।
+3. कुल 5 Scenes।
+4. वीडियो 30-35 सेकंड का।
+5. हर Scene में Hindi Dialogue।
+6. मजेदार Expressions और Comedy।
+7. हर Scene के लिए 9:16 Visual Prompt।
+8. अंत में मजेदार Twist।
+9. Ending शुरुआत से जुड़ी हो।
+10. कहानी कॉपी नहीं होनी चाहिए।
+
+हर Scene में:
+- Visual
+- Character Action
+- Hindi Dialogue
+- Camera Movement
+- Sound Effects
+- Duration
+
+सभी जवाब आसान हिंदी में दो।
+"""
 
         return {
+            "channel": "GB BAWAL",
             "topic": topic,
             "genre": genre,
-            "language": "Hindi",
-            "originality": "Create an original story",
-            "storytelling_rules": self.RULES,
-            "scenes": 5,
-            "hook": "Start with a surprising event",
-            "ending": "Connect the ending to the opening"
+            "status": "AI Prompt Ready",
+            "ai_prompt": prompt
         }
-
-
-if __name__ == "__main__":
-    engine = StoryEngine()
-
-    result = engine.create_story_brief(
-        "एक रहस्यमयी मशीन",
-        "Suspense"
-    )
-
-    print(result)
-  
