@@ -1,41 +1,43 @@
-class TrendEngine:
+class StoryEngine:
 
-    CATEGORIES = [
-        "Comedy",
-        "Entertainment",
-        "Suspense",
-        "Mystery",
-        "Science Storytelling"
-    ]
+    def create_story_brief(self, topic, genre="Comedy"):
 
-    def create_research_plan(self, category):
+        prompt = f"""
+तुम GB BAWAL के Professional Hindi
+Story Writer हो।
 
-        if category not in self.CATEGORIES:
-            category = "Entertainment"
+विषय: {topic}
+Genre: {genre}
 
-        queries = [
-            f"{category} Hindi Shorts",
-            f"Trending {category} videos",
-            f"Viral Hindi {category} stories",
-            f"Original {category} video ideas"
-        ]
+एक Original कहानी बनाओ।
+
+नियम:
+1. पहले 2 सेकंड में दमदार Hook।
+2. Curiosity Loop।
+3. कुल 5 Scenes।
+4. वीडियो 30-35 सेकंड का।
+5. हर Scene में Hindi Dialogue।
+6. मजेदार Expressions और Comedy।
+7. हर Scene के लिए 9:16 Visual Prompt।
+8. अंत में मजेदार Twist।
+9. Ending शुरुआत से जुड़ी हो।
+10. कहानी कॉपी नहीं होनी चाहिए।
+
+हर Scene में:
+- Visual
+- Character Action
+- Hindi Dialogue
+- Camera Movement
+- Sound Effects
+- Duration
+
+सभी जवाब आसान हिंदी में दो।
+"""
 
         return {
             "channel": "GB BAWAL",
-            "category": category,
-            "status": "Research Plan Ready",
-            "research_queries": queries,
-            "analysis_points": [
-                "Strong Opening Hook",
-                "Audience Curiosity",
-                "Comedy and Emotion",
-                "Story Format",
-                "Original Video Opportunity"
-            ],
-            "rules": [
-                "Never copy another creator",
-                "Create original characters",
-                "Use Hindi dialogues",
-                "Build a surprising ending"
-            ]
+            "topic": topic,
+            "genre": genre,
+            "status": "AI Prompt Ready",
+            "ai_prompt": prompt
         }
