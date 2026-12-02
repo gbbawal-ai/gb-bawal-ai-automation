@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GB BAWAL AI Factory</title>
+<style>
+body {
+  margin: 0;
+  padding: 20px;
+  background: #101827;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+h1 { color: #facc15; }
+.card {
+  background: #1e293b;
+  padding: 18px;
+  border-radius: 12px;
+  margin: 15px 0;
+}
+input, select, button {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  margin-top: 10px;
+  border-radius: 8px;
+  border: none;
+  font-size: 16px;
+}
+button {
+  background: #facc15;
+  font-weight: bold;
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+</style>
+</head>
+<body>
+
+<h1>GB BAWAL AI FACTORY</h1>
+<p>Comedy • Entertainment • Suspense</p>
+
+<div class="card">
+<h3>Story Generator</h3>
+<input id="topic" placeholder="अपनी कहानी का विषय लिखो">
+<select id="genre">
+<option>Comedy</option>
+<option>Entertainment</option>
+<option>Suspense</option>
+<option>Mystery</option>
+</select>
+<button onclick="createStory()">Create Story Prompt</button>
+<pre id="story"></pre>
+</div>
+
+<div class="card">
+<h3>YouTube SEO Generator</h3>
+<button onclick="createSEO()">Generate SEO</button>
+<pre id="seo"></pre>
+</div>
+
+<script>
+const API = "https://gb-bawal-ai-automation.onrender.com";
+
+async function createStory() {
+  const topic = document.getElementById("topic").value;
+  const genre = document.getElementById("genre").value;
+
+  if (!topic.trim()) {
+    alert("पहले कहानी का विषय लिखो");
+    return;
+  }
+
+  const result = await fetch(API + "/create-story", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({topic, genre})
+  });
+
+  const data = await result.json();
+  document.getElementById("story").textContent =
+    JSON.stringify(data, null, 2);
+}
+
+async function createSEO() {
+  const topic = document.getElementById("topic").value;
+  const genre = document.getElementById("genre").value;
+
+  if (!topic.trim()) {
+    alert("पहले कहानी का विषय लिखो");
+    return;
+  }
+
+  const result = await fetch(API + "/create-seo", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({topic, genre})
+  });
+
+  const data = await result.json();
+  document.getElementById("seo").textContent =
+    JSON.stringify(data, null, 2);
+}
+</script>
+
+</body>
+</html>
