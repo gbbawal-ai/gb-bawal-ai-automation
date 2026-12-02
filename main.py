@@ -57,3 +57,6 @@ def create_seo(data: VideoRequest):
     return seo.generate_seo(
         data.topic, data.genre
     )
+@app.get("/dashboard")
+def dashboard():
+    return FileResponse("dashboard.html")
