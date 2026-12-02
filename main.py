@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+from fastapi.responses import FileResponse
 from pydantic import BaseModel
 
 from trend_engine import TrendEngine
@@ -57,3 +58,6 @@ def create_seo(data: VideoRequest):
         data.topic, data.genre
     )
     
+@app.get("/dashboard")
+def dashboard():
+    return FileResponse("dashboard.html")
